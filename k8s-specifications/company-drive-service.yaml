@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: company-drive-service
+spec:
+  type: ClusterIP
+  selector:
+    app: company-drive-service
+  ports:
+    - port: 4003
+      targetPort: 4003
+      protocol: TCP
