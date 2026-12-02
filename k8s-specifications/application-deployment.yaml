@@ -1,0 +1,44 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: application-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: application-service
+  template:
+    metadata:
+      labels:
+        app: application-service
+    spec:
+      containers:
+        - name: application-service
+          image: phanikumar4139/application-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 4004
+          env:
+            - name: PORT
+              value: "4004"
+            - name: NODE_ENV
+              value: "production"
+            - name: MONGODB_URI
+              value: "mongodb://mongodb:27017/rgukt_application_db"
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: placement-secrets
+                  key: JWT_SECRET
+            - name: SERVICE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: placement-secrets
+                  key: SERVICE_API_KEY
+            - name: COMPANY_DRIVE_SERVICE_URL
+              value: "http://company-drive-service:4003"
+            - name: NOTIFICATION_SERVICE_URL
+              value: "http://notification-service:4005"
+            - name: STUDENT_SERVICE_URL
+              value: "http://student-service:4002"
