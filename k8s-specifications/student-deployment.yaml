@@ -23,6 +23,9 @@ spec:
             - name: http
               containerPort: 4002
               protocol: TCP
+          env:
+            - name: MONGODB_URI
+              value: "mongodb://mongodb:27017/rgukt_student_db"
           resources:
             requests:
               cpu: "100m"
