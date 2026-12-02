@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: company-drive-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: company-drive-service
+  template:
+    metadata:
+      labels:
+        app: company-drive-service
+    spec:
+      containers:
+        - name: company-drive-service
+          image: phanikumar4139/company-drive-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 4003
+          env:
+            - name: PORT
+              value: "4003"
+            - name: MONGODB_URI
+              value: "mongodb://mongodb:27017/rgukt_drive_db"
+            - name: NODE_ENV
+              value: "production"
+            - name: AUTH_SERVICE_URL
+              value: "http://auth-service:4001"
+            - name: STUDENT_SERVICE_URL
+              value: "http://student-service:4002"
+            - name: APPLICATION_SERVICE_URL
+              value: "http://application-service:4004"
+            - name: NOTIFICATION_SERVICE_URL
+              value: "http://notification-service:4005"
