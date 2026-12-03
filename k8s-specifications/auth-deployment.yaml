@@ -25,6 +25,11 @@ spec:
               value: "production"
             - name: MONGODB_URI
               value: "mongodb://mongodb:27017/rgukt_auth_db"
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: placement-secrets
+                  key: JWT_SECRET
           readinessProbe:
             httpGet:
               path: /health
