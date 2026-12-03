@@ -39,6 +39,5 @@ spec:
             periodSeconds: 10
       volumes:
         - name: rabbitmq-storage
-          persistentVolumeClaim:
-            claimName: rabbitmq-pvc
+          emptydir: {}
 
