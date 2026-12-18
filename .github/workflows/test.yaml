@@ -16,17 +16,17 @@ jobs:
 
       - name: Build Docker image
         run: |
-          cd client
-          docker build -t rgukt-placement:latest .
+          sudo cd client
+          sudo docker build -t rgukt-placement:latest .
 
       - name: Stop and remove old container (if running)
         run: |
-          docker stop rgukt-placement-app || true
-          docker rm rgukt-placement-app || true
+          sudo docker stop rgukt-placement-app || true
+          sudo docker rm rgukt-placement-app || true
 
       - name: Run new container
         run: |
-          docker run -d \
+          sudo docker run -d \
             --name rgukt-placement-app \
             -p 3000:3000 \
             --restart unless-stopped \
@@ -34,4 +34,4 @@ jobs:
 
       - name: Clean up old dangling images
         run: |
-          docker image prune -f
+          sudo docker image prune -f
