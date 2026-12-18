@@ -9,29 +9,23 @@ on:
 jobs:
   build-and-run:
     runs-on: self-hosted
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+    - name: Build Docker image
+      working-directory: client
+      run: docker build -t rgukt-placement:latest .
 
-      - name: Build Docker image
-        run: |
-          sudo cd client
-          sudo docker build -t rgukt-placement:latest .
+    - name: Stop and remove old container (if running)
+      run: |
+        docker stop rgukt-placement-app || true
+        docker rm rgukt-placement-app || true
 
-      - name: Stop and remove old container (if running)
-        run: |
-          sudo docker stop rgukt-placement-app || true
-          sudo docker rm rgukt-placement-app || true
+    - name: Run new container
+      run: |
+        docker run -d \
+          --name rgukt-placement-app \
+          -p 3000:3000 \
+          --restart unless-stopped \
+          rgukt-placement:latest
 
-      - name: Run new container
-        run: |
-          sudo docker run -d \
-            --name rgukt-placement-app \
-            -p 3000:3000 \
-            --restart unless-stopped \
-            rgukt-placement:latest
-
-      - name: Clean up old dangling images
-        run: |
-          sudo docker image prune -f
+    - name: Clean up old dangling images
+      run: docker image prune -f
