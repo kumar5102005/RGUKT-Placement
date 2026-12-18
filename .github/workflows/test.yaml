@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-and-run:
-    runs-on: self-hosted
+    runs-on: demo-label
     steps:
     - name: Build Docker image
       working-directory: client
