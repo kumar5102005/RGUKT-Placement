@@ -10,6 +10,9 @@ jobs:
   build-and-run:
     runs-on: demo-label
     steps:
+    - name: checkout
+      uses: actions/checkout@v4
+    
     - name: Build Docker image
       working-directory: client
       run: docker build -t rgukt-placement:latest .
