@@ -1,5 +1,5 @@
 <<<<<<< HEAD
-# RGUKT Ongole Placement Hub
+# RGUKT Ongole Placement Hub 
 
 A containerized, microservices-based placement management platform for **Rajiv Gandhi University of Knowledge Technologies (RGUKT) Ongole**.
 
